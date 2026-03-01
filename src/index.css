@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 165 15% 97%;
+    /* Fog White #F5F7F6 approx */
+    --foreground: 150 30% 12%;
+    /* Dark Forest/Indigo mix */
+
+    --card: 165 15% 97%;
+    --card-foreground: 150 30% 12%;
+
+    --popover: 165 15% 97%;
+    --popover-foreground: 150 30% 12%;
+
+    --primary: 150 33% 18%;
+    /* Forest Green #1F3D2B approx */
+    --primary-foreground: 165 15% 97%;
+
+    --secondary: 220 10% 19%;
+    /* Slate Gray #2B2E34 approx */
+    --secondary-foreground: 165 15% 97%;
+
+    --muted: 165 10% 90%;
+    --muted-foreground: 150 10% 35%;
+
+    --accent: 18 51% 47%;
+    /* Terracotta #B65C3A approx */
+    --accent-foreground: 165 15% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
+    --ring: 150 33% 18%;
+
+    --radius: 0.25rem;
+
+    /* Custom NEST tokens - Raw Hex mapping in tailwind config but variables here for ease */
+    --nest-fog: 165 15% 97%;
+    --nest-forest: 150 33% 18%;
+    --nest-terracotta: 18 51% 47%;
+    --nest-gold: 44 80% 46%;
+    /* Mustard Gold #D4A017 approx */
+
+    --gradient-mist: linear-gradient(to bottom, rgba(245, 247, 246, 0.8), rgba(245, 247, 246, 0));
+  }
+
+  .dark {
+    --popover: 215 50% 12%;
+    --popover-foreground: 220 15% 93%;
+    --primary: 38 90% 55%;
+    --primary-foreground: 215 55% 8%;
+    --secondary: 215 40% 20%;
+    --secondary-foreground: 220 15% 93%;
+    --muted: 215 30% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 38 90% 55%;
+    --accent-foreground: 215 55% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 22%;
+    --input: 215 30% 22%;
+    --ring: 38 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .mist-overlay {
+    background: var(--gradient-mist);
+    pointer-events: none;
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .tribal-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--nest-terracotta), transparent);
+    width: 60%;
+    margin: 2rem auto;
+  }
+}
