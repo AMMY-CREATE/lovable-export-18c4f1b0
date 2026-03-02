@@ -60,6 +60,12 @@ export default {
           gold: "#D4A017",
           indigo: "#0E1626",
         },
+        navy: {
+          dark: "#0E1626",
+          light: "#1a1f3a",
+        },
+        gold: "#D4A017",
+        "gold-dark": "#A67C1A",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -109,6 +115,9 @@ export default {
         "fade-in": "fade-in 0.5s ease-out forwards",
         "scale-in": "scale-in 0.4s ease-out forwards",
         "shimmer": "shimmer 2s infinite linear",
+      },
+      backgroundImage: {
+        "hero-gradient": "linear-gradient(135deg, #0E1626 0%, #1F3D2B 100%)",
       },
     },
   },
