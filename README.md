@@ -1,73 +1,63 @@
-# Welcome to your Lovable project
+# North East Nest (NEST)
 
-## Project info
+North East Nest is a cinematic and interactive digital platform dedicated to showcasing the profound beauty, diverse culture, and significant impact of North East India. Built with a focus on high-end aesthetics and smooth interactivity, NEST provides an immersive experience into the "Seven Sisters" and their unique heritage.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🌟 Features
 
-## How can I edit this code?
+- **Cinematic Hero Experience**: An interactive and atmospheric landing page using GSAP and Framer Motion.
+- **Seven Sisters Exploration**: Detailed insights into each state of North East India.
+- **Research & Insights**: A dedicated space for academic and cultural research related to the region.
+- **NE Impact**: Showcasing the growth, development, and social impact within the North Eastern states.
+- **Visual Gallery**: A premium media gallery featuring the landscapes and culture of the region.
+- **Responsive & Modern UI**: A dark-themed, royal aesthetic with smooth scroll animations and micro-interactions.
 
-There are several ways of editing your application.
+## 🛠️ Technologies Used
 
-**Use Lovable**
+- **Frontend**: React (with TypeScript)
+- **Styling**: Tailwind CSS & Vanilla CSS
+- **Animations**: GSAP (GreenSock Animation Platform) & Framer Motion
+- **3D Elements**: React Three Fiber & Three.js
+- **Icons**: Lucide React
+- **Build Tool**: Vite
+- **UI Components**: Radix UI & shadcn/ui
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 🚀 Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. **Clone the repository**:
+   ```sh
+   git clone <YOUR_GIT_URL>
+   cd north-east-nest
+   ```
 
-Follow these steps:
+2. **Install dependencies**:
+   ```sh
+   npm install
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. **Run the development server**:
+   ```sh
+   npm run dev
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+4. **Build for production**:
+   ```sh
+   npm run build
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🗺️ Project Structure
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+- `src/pages`: Contains main entry points like `Index.tsx`, `About.tsx`, `Research.tsx`, etc.
+- `src/components`: Reusable UI components including the `Navbar`, `Footer`, and `FloatingElements`.
+- `src/data`: Centralized data storage for state information and project constants.
+- `src/hooks`: Custom React hooks for animations and state management.
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+*Dedicated to preserving and promoting the essence of North East India.*
