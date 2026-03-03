@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, MapPin } from "lucide-react";
 import statesData from "@/data/states.json";
 
 const SevenSisters = () => {
@@ -8,110 +9,159 @@ const SevenSisters = () => {
     useEffect(() => {
         if (!scrollRef.current) return;
 
-        // Horizontal Parallax on Scroll
-        gsap.to(scrollRef.current, {
-            xPercent: -20,
-            ease: "none",
-            scrollTrigger: {
-                trigger: scrollRef.current,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
+        const handleWheel = (e: WheelEvent) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                const scrollAmount = e.deltaY > 0 ? 300 : -300;
+                scrollRef.current!.scrollLeft += scrollAmount;
+                e.preventDefault();
             }
-        });
+        };
 
-        // Reveal Cards
-        gsap.fromTo(".state-device",
-            { opacity: 0, y: 50 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                stagger: 0.2,
-                scrollTrigger: {
-                    trigger: ".state-device",
-                    start: "top 80%",
-                }
-            }
-        );
+        scrollRef.current.addEventListener("wheel", handleWheel, { passive: false });
+        return () => scrollRef.current?.removeEventListener("wheel", handleWheel);
     }, []);
 
     return (
-        <section className="py-24 px-6 bg-nest-indigo relative overflow-hidden">
-            {/* Decorative Mist */}
-            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-nest-fog to-transparent opacity-10" />
+        <section className="relative py-32 px-6 bg-gradient-to-b from-nest-indigo via-nest-indigo to-nest-forest overflow-hidden">
+            {/* Animated Background Elements */}
+            <motion.div
+                className="absolute top-0 left-1/4 w-96 h-96 bg-nest-gold/5 rounded-full blur-3xl"
+                animate={{ y: [0, 50, 0], x: [0, -30, 0] }}
+                transition={{ duration: 12, repeat: Infinity }}
+            />
+            <motion.div
+                className="absolute bottom-0 right-1/4 w-80 h-80 bg-nest-terra/5 rounded-full blur-3xl"
+                animate={{ y: [0, -50, 0], x: [0, 30, 0] }}
+                transition={{ duration: 14, repeat: Infinity, delay: 2 }}
+            />
 
             <div className="max-w-7xl mx-auto relative z-10">
-                <div className="text-center mb-20">
-                    <span className="text-nest-gold font-heading tracking-[0.4em] uppercase text-xs mb-4 block">Interactive Frontier</span>
-                    <h2 className="text-4xl md:text-6xl font-heading text-nest-fog mb-6 italic">The Seven Sisters</h2>
-                    <p className="text-nest-fog/50 font-body max-w-xl mx-auto italic">Scroll inside each screen to explore the heartbeat of the state.</p>
+                <div className="text-center mb-16">
+                    <motion.span
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                        viewport={{ once: true }}
+                        className="text-nest-gold font-heading tracking-[0.4em] uppercase text-xs mb-4 block"
+                    >
+                        Interactive Frontier
+                    </motion.span>
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        viewport={{ once: true }}
+                        className="text-4xl md:text-6xl font-heading text-nest-fog mb-6 italic"
+                    >
+                        The Seven Sisters
+                    </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        viewport={{ once: true }}
+                        className="text-nest-fog/50 font-body max-w-2xl mx-auto italic"
+                    >
+                        Scroll horizontally to explore each state's unique heritage, culture, and regional significance
+                    </motion.p>
                 </div>
 
-                <div ref={scrollRef} className="flex overflow-x-auto pb-12 gap-8 no-scrollbar snap-x snap-mandatory px-4 md:px-0">
-                    {statesData.map((state, index) => (
-                        <div
-                            key={state.name}
-                            className="state-device flex-shrink-0 w-[300px] snap-center"
-                        >
-                            {/* Mobile Device Frame */}
-                            <div className="relative w-full aspect-[9/19.5] bg-black rounded-[2.5rem] border-[6px] border-[#222] shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden group">
-                                {/* Notch */}
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-b-2xl z-50 flex items-center justify-center">
-                                    <div className="w-8 h-1 bg-white/10 rounded-full" />
-                                </div>
+                {/* Horizontal Scroll Container */}
+                <div
+                    ref={scrollRef}
+                    className="flex overflow-x-auto gap-6 pb-8 no-scrollbar snap-x snap-mandatory scroll-smooth -mx-6 px-6"
+                >
+                    <AnimatePresence>
+                        {statesData.map((state, index) => (
+                            <motion.div
+                                key={state.name}
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.5, delay: index * 0.05 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                whileHover={{ y: -10 }}
+                                className="flex-shrink-0 w-80 snap-center"
+                            >
+                                {/* Card */}
+                                <div className="relative h-full bg-gradient-to-br from-nest-slate/80 to-nest-indigo/80 backdrop-blur-sm border border-nest-gold/20 rounded-2xl overflow-hidden group hover:border-nest-gold/40 transition-all duration-300 shadow-xl hover:shadow-2xl">
+                                    {/* Hover Glow */}
+                                    <div className="absolute inset-0 bg-gradient-to-br from-nest-gold/10 to-nest-terra/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                                {/* Scrollable Content (Mini Website) */}
-                                <div className="absolute inset-0 overflow-y-auto overflow-x-hidden no-scrollbar bg-nest-slate scroll-smooth">
-                                    {/* Mini-Hero */}
-                                    <div className="relative h-64 bg-cover bg-center" style={{ backgroundImage: `url(${state.image})` }}>
-                                        <div className="absolute inset-0 bg-black/40" />
-                                        <div className="absolute bottom-4 left-4 right-4 text-white">
-                                            <span className="text-[10px] uppercase tracking-widest text-nest-gold mb-1 block">{state.highlight}</span>
-                                            <h3 className="text-xl font-heading leading-tight">{state.name}</h3>
-                                        </div>
+                                    {/* Header with Image */}
+                                    <div className="relative h-48 overflow-hidden bg-cover bg-center" style={{ backgroundImage: `url(${state.image})` }}>
+                                        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/60" />
+                                        <motion.div
+                                            initial={{ opacity: 0 }}
+                                            whileInView={{ opacity: 1 }}
+                                            transition={{ duration: 0.6, delay: index * 0.1 }}
+                                            viewport={{ once: true }}
+                                            className="absolute inset-0 flex flex-col justify-end p-6"
+                                        >
+                                            <span className="text-nest-gold text-xs font-heading tracking-widest uppercase mb-2 block">
+                                                {state.highlight}
+                                            </span>
+                                            <h3 className="text-3xl font-heading text-nest-fog font-bold">{state.name}</h3>
+                                        </motion.div>
                                     </div>
 
-                                    {/* Body Content */}
-                                    <div className="p-6 text-nest-fog/80 font-body text-sm space-y-6">
+                                    {/* Content Section */}
+                                    <div className="p-6 space-y-6 relative z-10">
+                                        {/* Essence */}
                                         <div className="space-y-2">
-                                            <span className="text-[10px] uppercase text-nest-terracotta tracking-widest block">The Essence</span>
-                                            <p className="italic leading-relaxed">"{state.accent}"</p>
+                                            <span className="text-[10px] uppercase text-nest-terracotta tracking-widest font-heading block">The Essence</span>
+                                            <p className="text-nest-gold italic text-sm leading-relaxed font-body">
+                                                "{state.accent}"
+                                            </p>
                                         </div>
 
-                                        <div className="h-px bg-white/10 w-full" />
+                                        {/* Divider */}
+                                        <div className="h-px bg-gradient-to-r from-transparent via-nest-gold/30 to-transparent" />
 
-                                        <div className="space-y-4">
-                                            <p className="leading-relaxed opacity-70">
+                                        {/* Description */}
+                                        <div className="space-y-3">
+                                            <p className="text-nest-fog/80 font-body text-sm leading-relaxed">
                                                 {state.content}
                                             </p>
                                         </div>
 
-                                        <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-2">
-                                            <span className="text-[10px] uppercase text-nest-gold tracking-widest block">Regional Fact</span>
-                                            <p className="text-xs">{state.fact}</p>
-                                        </div>
+                                        {/* Regional Fact Box */}
+                                        <motion.div
+                                            whileHover={{ scale: 1.02 }}
+                                            className="p-4 bg-gradient-to-br from-nest-gold/10 to-nest-terra/10 border border-nest-gold/20 rounded-lg space-y-2 cursor-pointer hover:border-nest-gold/40 transition-all"
+                                        >
+                                            <span className="text-[10px] uppercase text-nest-gold tracking-widest font-heading block">Regional Fact</span>
+                                            <p className="text-xs text-nest-fog/80 leading-relaxed">{state.fact}</p>
+                                        </motion.div>
 
-                                        {/* Faux Gallery */}
-                                        <div className="grid grid-cols-2 gap-2 pt-4">
-                                            <div className="aspect-square bg-white/5 rounded-lg overflow-hidden">
-                                                <img src={state.image} className="w-full h-full object-cover grayscale" />
-                                            </div>
-                                            <div className="aspect-square bg-white/5 rounded-lg border border-white/5 flex items-center justify-center p-2 text-center text-[10px]">
-                                                Explore More
-                                            </div>
-                                        </div>
-
-                                        <div className="h-20" /> {/* Spacer */}
+                                        {/* Explore Button */}
+                                        <motion.button
+                                            whileHover={{ x: 5 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            className="w-full py-3 mt-4 bg-gradient-to-r from-nest-gold/20 to-nest-terra/20 border border-nest-gold/30 text-nest-gold font-heading text-sm tracking-wide rounded-lg hover:from-nest-gold/30 hover:to-nest-terra/30 hover:border-nest-gold/50 transition-all flex items-center justify-center gap-2 group"
+                                        >
+                                            Learn More
+                                            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                        </motion.button>
                                     </div>
-                                </div>
 
-                                {/* Static Overlay Pattern */}
-                                <div className="absolute inset-0 pointer-events-none border-[1px] border-white/10 rounded-[2.2rem] z-40" />
-                            </div>
-                        </div>
-                    ))}
+                                    {/* Corner Accent */}
+                                    <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-nest-gold/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                </div>
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
                 </div>
+
+                {/* Scroll Hint */}
+                <motion.div
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="flex justify-center gap-2 mt-8 text-nest-gold text-xs font-heading tracking-widest uppercase"
+                >
+                    <ChevronRight className="w-4 h-4" />
+                    Scroll to explore
+                    <ChevronRight className="w-4 h-4" />
+                </motion.div>
             </div>
         </section>
     );

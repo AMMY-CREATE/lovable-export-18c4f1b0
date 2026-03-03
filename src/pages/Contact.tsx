@@ -15,7 +15,6 @@ const Contact = () => {
       return;
     }
     setSending(true);
-    // Simulated submission — replace with backend when Cloud is connected
     setTimeout(() => {
       toast.success("Message sent! We'll get back to you soon.");
       setForm({ name: "", email: "", message: "" });
@@ -24,9 +23,13 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen pt-20">
-      <section className="py-16 bg-hero-gradient">
-        <div className="container mx-auto px-4">
+    <div className="min-h-screen pt-24 bg-royal-ivory">
+      {/* Hero Banner */}
+      <section className="py-20 bg-hero-gradient relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-royal-gold rounded-full blur-[120px] -mr-64 -mb-64" />
+        </div>
+        <div className="container mx-auto px-6 relative z-10">
           <SectionHeading
             light
             badge="Get In Touch"
@@ -36,29 +39,39 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="grid md:grid-cols-5 gap-8">
+      {/* Contact Section */}
+      <section className="py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-5 gap-10">
             {/* Info */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="md:col-span-2 space-y-6"
+              className="md:col-span-2 space-y-8"
             >
               {[
                 { icon: MapPin, label: "Address", value: "IIT Guwahati Campus\nGuwahati, Assam 781039" },
                 { icon: Mail, label: "Email", value: "nest@iitg.ac.in" },
                 { icon: Phone, label: "Phone", value: "+91-361-258-XXXX" },
               ].map((item) => (
-                <div key={item.label} className="flex gap-3">
-                  <item.icon size={20} className="text-gold shrink-0 mt-0.5" />
+                <div key={item.label} className="flex gap-4 items-start">
+                  <div className="w-12 h-12 bg-royal-gold/10 flex items-center justify-center shrink-0">
+                    <item.icon size={20} className="text-royal-gold" />
+                  </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-foreground">{item.label}</h4>
-                    <p className="text-sm text-muted-foreground whitespace-pre-line">{item.value}</p>
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-royal-black mb-1">{item.label}</h4>
+                    <p className="text-sm text-royal-charcoal whitespace-pre-line">{item.value}</p>
                   </div>
                 </div>
               ))}
+
+              {/* Decorative quote */}
+              <div className="mt-8 p-6 border-l-4 border-royal-gold bg-royal-champagne">
+                <p className="text-royal-charcoal italic font-decorative text-lg">
+                  "To know the land is to protect it. To know the people is to honor them."
+                </p>
+              </div>
             </motion.div>
 
             {/* Form */}
@@ -67,48 +80,58 @@ const Contact = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               onSubmit={handleSubmit}
-              className="md:col-span-3 bg-card rounded-xl p-6 shadow-nest-card space-y-4"
+              className="md:col-span-3 bg-white p-8 shadow-royal relative"
             >
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">Name</label>
-                <input
-                  type="text"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg bg-muted border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                  placeholder="Your name"
-                  maxLength={100}
-                />
+              {/* Ornamental corners */}
+              <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-royal-gold" />
+              <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-royal-gold" />
+              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-royal-gold" />
+              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-royal-gold" />
+
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-royal-black text-xs font-bold uppercase tracking-widest mb-2">Name</label>
+                  <input
+                    type="text"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="w-full px-4 py-3 bg-royal-ivory border-2 border-transparent focus:border-royal-gold focus:bg-white outline-none transition-all text-sm text-royal-charcoal"
+                    placeholder="Your name"
+                    maxLength={100}
+                  />
+                </div>
+                <div>
+                  <label className="block text-royal-black text-xs font-bold uppercase tracking-widest mb-2">Email</label>
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full px-4 py-3 bg-royal-ivory border-2 border-transparent focus:border-royal-gold focus:bg-white outline-none transition-all text-sm text-royal-charcoal"
+                    placeholder="you@example.com"
+                    maxLength={255}
+                  />
+                </div>
+                <div>
+                  <label className="block text-royal-black text-xs font-bold uppercase tracking-widest mb-2">Message</label>
+                  <textarea
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    rows={5}
+                    className="w-full px-4 py-3 bg-royal-ivory border-2 border-transparent focus:border-royal-gold focus:bg-white outline-none transition-all resize-none text-sm text-royal-charcoal"
+                    placeholder="Your message..."
+                    maxLength={1000}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="w-full bg-royal-gold text-white font-bold py-4 uppercase tracking-widest hover:bg-royal-maroon transition-all duration-300 shadow-royal-cta relative overflow-hidden group disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  <span className="relative z-10">{sending ? "Sending..." : "Send Message"}</span>
+                  <Send size={16} className="relative z-10" />
+                  <div className="absolute inset-0 bg-black/10 translate-y-full group-hover:translate-y-0 transition-transform" />
+                </button>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">Email</label>
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg bg-muted border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                  placeholder="you@example.com"
-                  maxLength={255}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">Message</label>
-                <textarea
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  rows={5}
-                  className="w-full px-4 py-2.5 rounded-lg bg-muted border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                  placeholder="Your message..."
-                  maxLength={1000}
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={sending}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gold text-navy-dark font-semibold rounded-lg hover:bg-gold-light transition-colors shadow-gold disabled:opacity-50"
-              >
-                {sending ? "Sending..." : "Send Message"} <Send size={16} />
-              </button>
             </motion.form>
           </div>
         </div>

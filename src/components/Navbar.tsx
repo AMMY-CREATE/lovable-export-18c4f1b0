@@ -17,28 +17,24 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-dark/90 backdrop-blur-xl border-b border-navy-light/20">
-      <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-gold flex items-center justify-center font-heading font-bold text-navy-dark text-sm">
-            N
-          </div>
-          <span className="font-heading font-semibold text-lg text-primary-foreground tracking-tight">
-            NEST
-          </span>
+    <nav className="fixed top-4 left-6 right-6 z-50">
+      <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-royal px-6 py-3 flex items-center justify-between">
+        <Link to="/" className="font-decorative text-2xl font-bold text-royal-gold italic flex items-center gap-2">
+          <span className="text-royal-maroon">❋</span>
+          <span>NEST</span>
+          <span className="text-royal-maroon">❋</span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                location.pathname === link.to
-                  ? "text-gold bg-navy-light/40"
-                  : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-navy-light/20"
-              }`}
+              className={`text-sm font-medium transition-colors ${location.pathname === link.to
+                  ? "text-royal-gold"
+                  : "text-royal-black hover:text-royal-gold"
+                }`}
             >
               {link.label}
             </Link>
@@ -48,7 +44,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-primary-foreground/80 hover:text-primary-foreground"
+          className="md:hidden text-royal-black hover:text-royal-gold"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -61,19 +57,18 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-navy-dark/95 backdrop-blur-xl border-b border-navy-light/20 overflow-hidden"
+            className="md:hidden bg-white/95 backdrop-blur-sm rounded-b-xl shadow-royal mt-1 overflow-hidden"
           >
-            <div className="px-4 py-3 space-y-1">
+            <div className="px-6 py-3 space-y-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
                   onClick={() => setOpen(false)}
-                  className={`block px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
-                    location.pathname === link.to
-                      ? "text-gold bg-navy-light/40"
-                      : "text-primary-foreground/70 hover:text-primary-foreground"
-                  }`}
+                  className={`block px-3 py-2.5 text-sm font-medium transition-colors ${location.pathname === link.to
+                      ? "text-royal-gold"
+                      : "text-royal-black hover:text-royal-gold"
+                    }`}
                 >
                   {link.label}
                 </Link>

@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         heading: ['"Playfair Display"', 'Cinzel', 'serif'],
         body: ['Inter', '"Source Sans 3"', 'sans-serif'],
+        decorative: ['"Instrument Serif"', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -64,8 +65,26 @@ export default {
           dark: "#0E1626",
           light: "#1a1f3a",
         },
-        gold: "#D4A017",
-        "gold-dark": "#A67C1A",
+        gold: {
+          DEFAULT: "#C9A961",
+          dark: "#A67C1A",
+          light: "#D4AF37",
+        },
+        // Royal Theme Palette
+        royal: {
+          gold: "#C9A961",
+          maroon: "#8B0000",
+          red: "#E63946",
+          ivory: "#FAF8F3",
+          champagne: "#F5F0E8",
+          black: "#1A1A1A",
+          charcoal: "#4A4A4A",
+          pink: "#D4145A",
+          purple: "#6C3483",
+          green: "#196F3D",
+          teal: "#0E6655",
+        },
+        teal: "#0E6655",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -117,7 +136,12 @@ export default {
         "shimmer": "shimmer 2s infinite linear",
       },
       backgroundImage: {
-        "hero-gradient": "linear-gradient(135deg, #0E1626 0%, #1F3D2B 100%)",
+        "hero-gradient": "linear-gradient(135deg, #8B0000 0%, #1A1A1A 100%)",
+      },
+      boxShadow: {
+        "royal": "0 8px 24px rgba(212, 175, 55, 0.2)",
+        "royal-cta": "0 4px 20px rgba(212, 175, 55, 0.4)",
+        "royal-card": "0 10px 30px rgba(0, 0, 0, 0.1)",
       },
     },
   },

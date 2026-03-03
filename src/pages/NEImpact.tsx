@@ -18,9 +18,13 @@ const NEImpact = () => {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen pt-20">
-      <section className="py-16 bg-hero-gradient">
-        <div className="container mx-auto px-4">
+    <div className="min-h-screen pt-24 bg-royal-ivory">
+      {/* Hero Banner */}
+      <section className="py-20 bg-hero-gradient relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-royal-gold rounded-full blur-[120px] -ml-64 -mb-64" />
+        </div>
+        <div className="container mx-auto px-6 relative z-10">
           <SectionHeading
             light
             badge="Regional Focus"
@@ -30,9 +34,10 @@ const NEImpact = () => {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="space-y-3">
+      {/* State Accordion */}
+      <section className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="space-y-4">
             {states.map((state, i) => (
               <motion.div
                 key={state.name}
@@ -43,15 +48,15 @@ const NEImpact = () => {
               >
                 <button
                   onClick={() => setExpanded(expanded === state.name ? null : state.name)}
-                  className="w-full flex items-center justify-between p-5 bg-card rounded-xl shadow-nest-card hover:shadow-nest-card-hover transition-all text-left"
+                  className="w-full flex items-center justify-between p-6 bg-white shadow-royal-card hover:shadow-royal transition-all text-left border-l-4 border-royal-gold"
                 >
                   <div className="flex items-center gap-3">
-                    <MapPin size={20} className="text-gold shrink-0" />
-                    <span className="font-heading font-semibold text-foreground text-lg">{state.name}</span>
+                    <MapPin size={20} className="text-royal-gold shrink-0" />
+                    <span className="font-heading font-bold text-royal-black text-lg">{state.name}</span>
                   </div>
                   <ChevronDown
                     size={20}
-                    className={`text-muted-foreground transition-transform ${expanded === state.name ? "rotate-180" : ""}`}
+                    className={`text-royal-charcoal transition-transform ${expanded === state.name ? "rotate-180" : ""}`}
                   />
                 </button>
                 <AnimatePresence>
@@ -63,24 +68,24 @@ const NEImpact = () => {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="grid md:grid-cols-2 gap-6 p-6 bg-card/50 rounded-b-xl border-x border-b border-border">
+                      <div className="grid md:grid-cols-2 gap-6 p-6 bg-royal-champagne border-l-4 border-royal-gold border-t-0">
                         <div>
-                          <h4 className="text-sm font-semibold uppercase tracking-wider text-gold-dark mb-3">Key Challenges</h4>
+                          <h4 className="text-xs font-bold uppercase tracking-widest text-royal-maroon mb-3">Key Challenges</h4>
                           <ul className="space-y-2">
                             {state.challenges.map((c) => (
-                              <li key={c} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                <span className="w-1.5 h-1.5 rounded-full bg-destructive mt-1.5 shrink-0" />
+                              <li key={c} className="flex items-start gap-2 text-sm text-royal-charcoal">
+                                <span className="w-1.5 h-1.5 rounded-full bg-royal-maroon mt-1.5 shrink-0" />
                                 {c}
                               </li>
                             ))}
                           </ul>
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold uppercase tracking-wider text-teal mb-3">Research Focus</h4>
+                          <h4 className="text-xs font-bold uppercase tracking-widest text-royal-green mb-3">Research Focus</h4>
                           <ul className="space-y-2">
                             {state.focus.map((f) => (
-                              <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                <span className="w-1.5 h-1.5 rounded-full bg-teal mt-1.5 shrink-0" />
+                              <li key={f} className="flex items-start gap-2 text-sm text-royal-charcoal">
+                                <span className="w-1.5 h-1.5 rounded-full bg-royal-green mt-1.5 shrink-0" />
                                 {f}
                               </li>
                             ))}
