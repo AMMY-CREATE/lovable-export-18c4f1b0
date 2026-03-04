@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Leaf } from "lucide-react";
 
 const Index = () => {
   useEffect(() => {
@@ -103,7 +104,9 @@ const Index = () => {
                     <p className="text-[10px] text-[#4A4A4A] uppercase tracking-widest">Tea Share</p>
                   </div>
                   <div>
-                    <p className="text-3xl font-bold text-[#C9A961] mb-1">❋</p>
+                    <div className="flex justify-center mb-1">
+                      <Leaf className="w-6 h-6 text-[#C9A961]" />
+                    </div>
                     <p className="text-[10px] text-[#4A4A4A] uppercase tracking-widest">Innovation</p>
                   </div>
                 </div>
@@ -140,8 +143,8 @@ const Index = () => {
                 data-animation-loop="float"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1540324155974-7523202daa3f?auto=format&fit=crop&q=80"
-                  alt="Traditional Weaver from North East India"
+                  src="/hero-valley.png"
+                  alt="Living Root Bridge in North East India"
                   className="w-full h-[600px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -166,11 +169,14 @@ const Index = () => {
               <div className="absolute -bottom-8 -left-8 bg-white shadow-[0_8px_24px_rgba(212,175,55,0.2)] p-8 max-w-xs border-4 border-double border-[#C9A961] hidden md:block">
                 <div className="text-center relative">
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[#C9A961]" />
-                  <p className="text-sm text-[#4A4A4A] mb-3 uppercase tracking-wider">IIT Guwahati</p>
-                  <p className="text-3xl font-bold text-[#C9A961] mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <div className="flex items-center justify-center gap-3 mb-2">
+                    <img src="/iitg-logo.png" alt="IITG Logo" className="h-8 w-8 object-contain" />
+                    <p className="text-[10px] text-[#4A4A4A] uppercase tracking-wider font-bold">IIT Guwahati</p>
+                  </div>
+                  <p className="text-3xl font-bold text-[#C9A961] mb-1 leading-none" style={{ fontFamily: "'Playfair Display', serif" }}>
                     NEST
                   </p>
-                  <p className="text-xs text-[#4A4A4A] uppercase tracking-widest">Research Initiative</p>
+                  <p className="text-[10px] text-[#4A4A4A] uppercase tracking-[0.2em] font-bold mt-1">CLUSTER</p>
                   <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[#C9A961]" />
                 </div>
               </div>
@@ -179,7 +185,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── The Collective Pulse: Seven Sisters ── */}
+      {/* ── The Collective Pulse: Seven Sisters & One Brother ── */}
       <section id="states" className="py-24 px-6 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16" data-animation-on-scroll="fadeInUp">
@@ -191,90 +197,172 @@ const Index = () => {
               className="font-bold text-3xl lg:text-5xl text-[#1A1A1A] mb-6"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              The Collective Pulse
+              The Collective Pulse: 7 Sisters & 1 Brother
             </h2>
             <p className="text-lg text-[#4A4A4A] max-w-3xl mx-auto">
-              Discover the unique identity of the Seven Sisters, where ancient traditions meet the dawn of innovation.
+              Discover the unique identity of the Eight States, where ancient traditions meet the dawn of innovation across the North Eastern frontier.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="flex overflow-x-auto gap-8 pb-12 snap-x snap-mandatory no-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+            <style dangerouslySetInnerHTML={{ __html: `.no-scrollbar::-webkit-scrollbar { display: none; }` }} />
+
             {/* Arunachal Pradesh */}
-            <div className="group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#C9A961]" data-animation-on-scroll="fadeInUp">
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#C9A961]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1655314945875-6d09b1442b97?auto=format&fit=crop&q=80&w=800"
+                  src="/arunachal.png"
                   alt="Arunachal Pradesh Landscape"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
-                <p className="text-[10px] text-[#C9A961] uppercase tracking-widest mb-2 font-bold">Buddhist Heritage</p>
+                <p className="text-[10px] text-[#C9A961] uppercase tracking-widest mb-2 font-bold">Dawn-Lit Mountains</p>
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Arunachal Pradesh
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Land of Dawn-Lit Mountains, home to the second largest monastery in the world.
+                  The Land of Dawn-Lit Mountains, where the sun first touches India, illuminating ancient monasteries.
                 </p>
               </div>
             </div>
 
             {/* Assam */}
-            <div className="group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#8B0000]" data-animation-on-scroll="fadeInUp">
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#8B0000]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1685948704813-da5c2f351167?auto=format&fit=crop&q=80&w=800"
-                  alt="Assam Tea Gardens"
+                  src="/nagaland.png"
+                  alt="Assam Tea Culture"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
-                <p className="text-[10px] text-[#8B0000] uppercase tracking-widest mb-2 font-bold">Kamakhya &amp; Tea</p>
+                <p className="text-[10px] text-[#8B0000] uppercase tracking-widest mb-2 font-bold">Heritage & Tea</p>
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Assam
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Gateway to the North East, producing over 50% of India's total tea production.
+                  The Gateway to the North East, famous for its lush tea gardens and the mighty Brahmaputra river.
                 </p>
               </div>
             </div>
 
             {/* Manipur */}
-            <div className="group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#6C3483]" data-animation-on-scroll="fadeInUp">
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#6C3483]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&q=80"
+                  src="/tripura.png"
                   alt="Manipur Culture"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
-                <p className="text-[10px] text-[#6C3483] uppercase tracking-widest mb-2 font-bold">Raas Leela</p>
+                <p className="text-[10px] text-[#6C3483] uppercase tracking-widest mb-2 font-bold">Jewel of India</p>
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Manipur
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Jewel of India, home to the only floating national park in the world.
+                  The Jewel of India, home to classical dance forms and the world's only floating national park.
                 </p>
               </div>
             </div>
 
             {/* Meghalaya */}
-            <div className="group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#0E6655]" data-animation-on-scroll="fadeInUp">
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#0E6655]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1762707675084-01ac3bd4e9f0?auto=format&fit=crop&q=80&w=800"
+                  src="/meghalaya.png"
                   alt="Meghalaya Roots"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
-                <p className="text-[10px] text-[#0E6655] uppercase tracking-widest mb-2 font-bold">Living Root Bridges</p>
+                <p className="text-[10px] text-[#0E6655] uppercase tracking-widest mb-2 font-bold">Abode of Clouds</p>
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Meghalaya
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Abode of Clouds, featuring Mawsynram, the wettest place on Earth.
+                  The Abode of Clouds, featuring high plateaus, cascading waterfalls, and living root bridges.
+                </p>
+              </div>
+            </div>
+
+            {/* Mizoram */}
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#D35400]" data-animation-on-scroll="fadeInUp">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="/mizoram.png"
+                  alt="Mizoram Hills"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
+                <p className="text-[10px] text-[#D35400] uppercase tracking-widest mb-2 font-bold">Hill People</p>
+                <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Mizoram
+                </h3>
+                <p className="text-sm text-[#4A4A4A] leading-relaxed">
+                  The Land of Hill People, known for its rolling mountains, bamboo forests, and vibrant festivals.
+                </p>
+              </div>
+            </div>
+
+            {/* Nagaland */}
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#2471A3]" data-animation-on-scroll="fadeInUp">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="/nagaland.png"
+                  alt="Nagaland Festivals"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
+                <p className="text-[10px] text-[#2471A3] uppercase tracking-widest mb-2 font-bold">Land of Festivals</p>
+                <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Nagaland
+                </h3>
+                <p className="text-sm text-[#4A4A4A] leading-relaxed">
+                  The Land of Festivals, home to diverse indigenous tribes and the world-famous Hornbill Festival.
+                </p>
+              </div>
+            </div>
+
+            {/* Tripura */}
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#17A589]" data-animation-on-scroll="fadeInUp">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="/tripura.png"
+                  alt="Tripura Heritage"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
+                <p className="text-[10px] text-[#17A589] uppercase tracking-widest mb-2 font-bold">Royal Heritage</p>
+                <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Tripura
+                </h3>
+                <p className="text-sm text-[#4A4A4A] leading-relaxed">
+                  A land of ancient palaces, rock-cut carvings, and breathtaking natural landscapes.
+                </p>
+              </div>
+            </div>
+
+            {/* Sikkim */}
+            <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#B9770E]" data-animation-on-scroll="fadeInUp">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="/sikkim.png"
+                  alt="Sikkim Mountains - Majestic Kanchenjunga"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div className="p-6 bg-[#F5F0E8] group-hover:bg-white transition-colors duration-300">
+                <p className="text-[10px] text-[#B9770E] uppercase tracking-widest mb-2 font-bold">The Brother State</p>
+                <h3 className="text-xl font-bold text-[#1A1A1A] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Sikkim
+                </h3>
+                <p className="text-sm text-[#4A4A4A] leading-relaxed">
+                  The "Brother" state, crowned by the majestic Kanchenjunga, a paradise of biodiversity and peace.
                 </p>
               </div>
             </div>
@@ -361,8 +449,8 @@ const Index = () => {
             <div className="relative" data-animation-on-scroll="fadeInUp">
               <div className="relative z-10 border-8 border-white shadow-2xl overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=80"
-                  alt="Research in North East"
+                  src="/meghalaya.png"
+                  alt="Knowledge Hub - Researching the North East Frontier"
                   className="w-full h-[600px] object-cover"
                 />
                 <div className="absolute inset-0 bg-[#C9A961]/10 mix-blend-multiply" />
@@ -401,9 +489,9 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px]">
             <div className="md:col-span-2 md:row-span-2 relative group overflow-hidden" data-animation-on-scroll="fadeInUp">
               <img
-                src="https://images.unsplash.com/photo-1540324155974-7523202daa3f?auto=format&fit=crop&q=80"
+                src="/gallery-nature.png"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                alt="Culture 1"
+                alt="Living Culture - The Spirit of North East"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <span className="text-white border-2 border-white px-6 py-2 uppercase tracking-widest font-bold">
@@ -413,23 +501,23 @@ const Index = () => {
             </div>
             <div className="relative group overflow-hidden" data-animation-on-scroll="fadeInUp">
               <img
-                src="https://images.unsplash.com/photo-1759217801423-80ac6af26f0a?auto=format&fit=crop&q=80&w=800"
+                src="/nagaland.png"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                alt="Culture 2"
+                alt="Assam Tea Culture"
               />
             </div>
             <div className="relative group overflow-hidden" data-animation-on-scroll="fadeInUp">
               <img
-                src="https://images.unsplash.com/photo-1724934732583-22704a86c00d?auto=format&fit=crop&q=80&w=800"
+                src="/sikkim.png"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                alt="Culture 3"
+                alt="Sikkim Monastery"
               />
             </div>
             <div className="md:col-span-2 relative group overflow-hidden" data-animation-on-scroll="fadeInUp">
               <img
-                src="https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&q=80"
+                src="/hero-valley.png"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                alt="Culture 4"
+                alt="Arunachal Mountains"
               />
             </div>
           </div>
@@ -449,7 +537,7 @@ const Index = () => {
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="text-center mb-12" data-animation-on-scroll="fadeInUp">
             <div className="w-16 h-16 border-2 border-[#C9A961] flex items-center justify-center mx-auto mb-6 transform rotate-45">
-              <span className="text-[#C9A961] text-2xl -rotate-45">❋</span>
+              <Leaf className="text-[#C9A961] w-8 h-8 -rotate-45" />
             </div>
             <h2
               className="font-bold text-3xl lg:text-5xl text-white mb-6"

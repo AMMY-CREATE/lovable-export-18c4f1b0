@@ -19,10 +19,12 @@ const Navbar = () => {
   return (
     <nav className="fixed top-4 left-6 right-6 z-50">
       <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-royal px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="font-decorative text-2xl font-bold text-royal-gold italic flex items-center gap-2">
-          <span className="text-royal-maroon">❋</span>
-          <span>NEST</span>
-          <span className="text-royal-maroon">❋</span>
+        <Link to="/" className="flex items-center gap-3 group">
+          <img src="/nest-logo.png" alt="NEST CLUSTER Logo" className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110" />
+          <div className="flex flex-col">
+            <span className="font-decorative text-xl font-bold text-royal-maroon leading-none">NEST</span>
+            <span className="font-heading text-[10px] tracking-[0.2em] text-royal-gold uppercase leading-none mt-1">CLUSTER</span>
+          </div>
         </Link>
 
         {/* Desktop */}

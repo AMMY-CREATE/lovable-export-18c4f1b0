@@ -5,9 +5,24 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
         <div className="col-span-1 md:col-span-2">
-          <h3 className="font-decorative text-2xl font-semibold text-royal-gold mb-4 italic">NEST</h3>
+          <div className="flex flex-wrap items-center gap-6 mb-8">
+            <div className="flex items-center gap-4">
+              <img src="/nest-logo.png" alt="NEST CLUSTER Logo" className="h-14 w-14 object-contain" />
+              <div>
+                <h3 className="font-decorative text-2xl font-semibold text-royal-gold italic leading-none">NEST</h3>
+                <p className="font-heading text-xs tracking-widest text-royal-champagne uppercase mt-1">CLUSTER</p>
+              </div>
+            </div>
+            <div className="h-10 w-px bg-royal-gold/30 hidden sm:block" />
+            <div className="flex items-center gap-3">
+              <img src="/iitg-logo.png" alt="IIT Guwahati Logo" className="h-12 w-12 object-contain brightness-110 shadow-sm" />
+              <div className="max-w-[120px]">
+                <p className="text-[10px] font-heading leading-tight text-royal-ivory uppercase tracking-wider">Indian Institute of Technology Guwahati</p>
+              </div>
+            </div>
+          </div>
           <p className="text-sm text-royal-champagne mb-6 leading-relaxed">
-            North East Science & Technology — Advancing research and innovation across India's North-Eastern frontier, powered by IIT Guwahati.
+            North Eastern Science and Technology Cluster (NEST CLUSTER) — A premier initiative for research, innovation, and regional impact, powered by IIT Guwahati.
           </p>
           <div className="flex gap-4">
             <a href="#" className="w-12 h-12 border-2 border-royal-gold rounded-full flex items-center justify-center hover:bg-royal-gold hover:text-white transition-all">
