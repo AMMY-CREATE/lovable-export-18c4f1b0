@@ -11,6 +11,7 @@ import NEImpact from "./pages/NEImpact";
 import Gallery from "./pages/Gallery";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import VideoGallery from "./pages/VideoGallery";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const App = () => {
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/videos" element={<VideoGallery />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />

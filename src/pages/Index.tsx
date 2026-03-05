@@ -96,8 +96,8 @@ const Index = () => {
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#C9A961] to-transparent" />
                 <div className="grid grid-cols-3 gap-6 text-center divide-x divide-[#C9A961]/20">
                   <div>
-                    <p className="text-3xl font-bold text-[#C9A961] mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>07</p>
-                    <p className="text-[10px] text-[#4A4A4A] uppercase tracking-widest">Sisters</p>
+                    <p className="text-3xl font-bold text-[#C9A961] mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>07 <span className="text-2xl">&amp;</span> 01</p>
+                    <p className="text-[10px] text-[#4A4A4A] uppercase tracking-widest leading-tight">Sisters <br /> &amp; Brother</p>
                   </div>
                   <div>
                     <p className="text-3xl font-bold text-[#8B0000] mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>50%</p>
@@ -211,8 +211,8 @@ const Index = () => {
             <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#C9A961]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="/arunachal.png"
-                  alt="Arunachal Pradesh Landscape"
+                  src="/mizoram.png"
+                  alt="Arunachal Pradesh Landscape - Dawn-Lit Mountains"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
@@ -231,7 +231,7 @@ const Index = () => {
             <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#8B0000]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="/nagaland.png"
+                  src="/assam.png"
                   alt="Assam Tea Culture"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -251,8 +251,8 @@ const Index = () => {
             <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#6C3483]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="/tripura.png"
-                  alt="Manipur Culture"
+                  src="/manipur.png"
+                  alt="Manipur Culture - Jewel of India"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
@@ -262,7 +262,7 @@ const Index = () => {
                   Manipur
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Jewel of India, home to classical dance forms and the world's only floating national park.
+                  The Jewel of India, home to the world's only floating national park on Loktak Lake.
                 </p>
               </div>
             </div>
@@ -271,8 +271,8 @@ const Index = () => {
             <div className="min-w-[320px] md:min-w-[380px] snap-center group relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-4 border-[#0E6655]" data-animation-on-scroll="fadeInUp">
               <div className="h-64 overflow-hidden">
                 <img
-                  src="/meghalaya.png"
-                  alt="Meghalaya Roots"
+                  src="/hero-valley.png"
+                  alt="Meghalaya - Abode of Clouds"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
@@ -282,7 +282,7 @@ const Index = () => {
                   Meghalaya
                 </h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">
-                  The Abode of Clouds, featuring high plateaus, cascading waterfalls, and living root bridges.
+                  The Abode of Clouds, featuring the crystal clear waters of Dawki and the majestic root bridges.
                 </p>
               </div>
             </div>

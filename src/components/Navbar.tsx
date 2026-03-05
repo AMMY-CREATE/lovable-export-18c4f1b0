@@ -8,6 +8,7 @@ const navLinks = [
   { to: "/research", label: "Research" },
   { to: "/ne-impact", label: "NE Impact" },
   { to: "/gallery", label: "Gallery" },
+  { to: "/videos", label: "Videos" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -34,8 +35,8 @@ const Navbar = () => {
               key={link.to}
               to={link.to}
               className={`text-sm font-medium transition-colors ${location.pathname === link.to
-                  ? "text-royal-gold"
-                  : "text-royal-black hover:text-royal-gold"
+                ? "text-royal-gold"
+                : "text-royal-black hover:text-royal-gold"
                 }`}
             >
               {link.label}
@@ -68,8 +69,8 @@ const Navbar = () => {
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={`block px-3 py-2.5 text-sm font-medium transition-colors ${location.pathname === link.to
-                      ? "text-royal-gold"
-                      : "text-royal-black hover:text-royal-gold"
+                    ? "text-royal-gold"
+                    : "text-royal-black hover:text-royal-gold"
                     }`}
                 >
                   {link.label}

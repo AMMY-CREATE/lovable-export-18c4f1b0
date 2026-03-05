@@ -5,17 +5,17 @@
         "accent": "The Land of Dawn-Lit Mountains",
         "highlight": "Buddhist Heritage",
         "fact": "Home to the Tawang Monastery, the second largest in the world.",
-        "image": "https://images.unsplash.com/photo-1626082895617-2c6de3476af7?auto=format&fit=crop&q=80",
+        "image": "/mizoram.png",
         "content": "Nestled in the Eastern Himalayas, Arunachal is a land of pristine beauty and spiritual depth. The dawn first touches India here, illuminating ancient monasteries and mist-covered peaks."
     },
     {
         "slug": "assam",
         "name": "Assam",
         "accent": "The Gateway to the North East",
-        "highlight": "Kamakhya & Tea",
+        "highlight": "Heritage & Tea",
         "fact": "Produces over 50% of India's total tea production.",
-        "image": "https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=80",
-        "content": "The Brahmaputra flows through the heart of Assam, a land of lush tea gardens and rich wildlife. Kaziranga's rhinos and Kamakhya's mysticism define this vibrant gateway."
+        "image": "/assam.png",
+        "content": "The Gateway to the North East, famous for its lush tea gardens and the mighty Brahmaputra river."
     },
     {
         "slug": "manipur",
@@ -23,8 +23,8 @@
         "accent": "The Jewel of India",
         "highlight": "Raas Leela",
         "fact": "Keibul Lamjao is the only floating national park in the world.",
-        "image": "https://images.unsplash.com/photo-1612439228723-936611593c66?auto=format&fit=crop&q=80",
-        "content": "A mosaic of traditions and natural wonders. From the floating islands of Loktak Lake to the graceful movements of Raas Leela, Manipur is a living masterpiece."
+        "image": "/tripura.png",
+        "content": "The Jewel of India, home to the world's only floating national park on Loktak Lake."
     },
     {
         "slug": "meghalaya",
@@ -32,7 +32,7 @@
         "accent": "The Abode of Clouds",
         "highlight": "Living Root Bridges",
         "fact": "Mawsynram is officially the wettest place on Earth.",
-        "image": "https://images.unsplash.com/photo-1500628550463-c8881a54d4d4?auto=format&fit=crop&q=80",
+        "image": "/hero-valley.png",
         "content": "Where clouds come to rest. The Khasi and Jaintia hills hide living root bridges and crystalline waterfalls, carved by the highest rainfall on the planet."
     },
     {
@@ -41,7 +41,7 @@
         "accent": "The Land of Hill People",
         "highlight": "Cheraw Dance",
         "fact": "Features some of the highest literacy rates in India.",
-        "image": "https://images.unsplash.com/photo-1570114030704-3652610d4847?auto=format&fit=crop&q=80",
+        "image": "/mizoram.png",
         "content": "Rolling hills and bamboo forests. Mizoram's culture is as high as its peaks, celebrated through rhythmic dances and a spirit of communal harmony."
     },
     {
@@ -50,7 +50,7 @@
         "accent": "The Land of Festivals",
         "highlight": "Hornbill Festival",
         "fact": "A land of 16 major tribes, each with distinct customs and dress.",
-        "image": "https://images.unsplash.com/photo-1596483571343-7f89768651c6?auto=format&fit=crop&q=80",
+        "image": "/nagaland.png",
         "content": "A warrior's soul and a storyteller's heart. Nagaland vibrates with the energy of the Hornbill Festival, where tribal heritage is performed with thunderous pride."
     },
     {
@@ -59,7 +59,7 @@
         "accent": "The Queen of Pineapples",
         "highlight": "Unakoti Rock Carvings",
         "fact": "The Ujjayanta Palace served as the residence of the Manikya dynasty.",
-        "image": "https://images.unsplash.com/photo-1516685018646-527f181f3ee4?auto=format&fit=crop&q=80",
+        "image": "/tripura.png",
         "content": "A synthesis of history and nature. Ancient rock carvings at Unakoti and water palaces like Neermahal tell of a royal past woven into a green landscape."
     }
 ]
